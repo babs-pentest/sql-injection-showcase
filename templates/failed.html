@@ -1,0 +1,9 @@
+{% extends "index.html" %}
+{% block title %} Login Failed {% endblock %}
+{% block heading %} Failed Login Attempt {% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+    <p class="mb-4">Oops! The login didn't work this time. Try again!</p>
+    <a class="btn btn-danger" href="{{url_for('homepage')}}"> Homepage </a>
+</div>
+{% endblock %}

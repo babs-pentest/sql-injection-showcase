@@ -1,0 +1,25 @@
+{% extends 'index.html' %}
+
+{% block title %} Login {% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-4">
+            <h2 class="text-center mb-4">Secure Login</h2>
+            <form method="post" action="{{url_for('secure_login')}}">
+                <div class="mb-3">
+                    <label for="uname" class="form-label">Username</label>
+                    <input type="text" id="uname" class="form-control" name="username" placeholder="Enter your username">
+                </div>
+                <div class="mb-3">
+                    <label for="passwd" class="form-label">Password</label>
+                    <input type="password" id="passwd" class="form-control" name="password" placeholder="Password">
+                </div>
+                <div class="d-grid">
+                    <input type="submit" class="btn btn-primary" value="Login">
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

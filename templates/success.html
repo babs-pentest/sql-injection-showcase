@@ -1,0 +1,20 @@
+{% extends "index.html" %}
+{% block title %} Login {% endblock %}
+{% block heading %} {{user}} Panel {% endblock %}
+{% block content %}
+<div class="text-center mt-5">
+ {% if secure %}
+    <p class="mb-4">Welcome! You have successfully logged in using valid credentials.</p>
+{% else %}
+      <p class="mb-4">Welcome! You have successfully exploited the SQL Injection vulnerability.</p>
+{% endif %}
+    {% if show_credentials == True %}
+    <div class="border border-danger rounded p-3 mb-4 d-inline-block">
+        <p class="mb-2">You can now log in on the secure endpoint using these credentials:</p>
+        <p class="mb-1">Username: <strong>admin</strong></p>
+        <p class="mb-0">Password: <strong>{{admin_password}}</strong></p>
+    </div>
+    {% endif %}
+    <a class="btn btn-primary" href="{{url_for('homepage')}}"> Homepage </a>
+</div>
+{% endblock %}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>{% block title %} SQL Injection {% endblock %}</title>
+    {{ bootstrap.load_css() }}
+</head>
+<body>
+{% block content %}
+<h1 class="text-center mt-4 mb-3">{% block heading %}  SQL Injection Vulnerability Showcasing {% endblock %}</h1>
+<p class="text-center"> A hands-on demo exploring the difference between secure and insecure database queries.</p>
+<div class="container mt-t p-2">
+    <div class="row m-2">
+        <h2 class="mt-4">Login Demo</h2>
+        <p>See how SQL injection can bypass authentication on an insecure endpoint.</p>
+        <div class="col">
+            <a class="btn btn-primary" href="{{url_for('secure_login')}}"> Secure Admin Login</a>
+        </div>
+        <div class="col">
+            <a class="btn btn-danger" href="{{url_for('insecure_login')}}">Insecure Admin Login</a>
+        </div>
+    </div>
+    <div class="row m-2">
+        <h2 class="mt-4">Product Search Demo</h2>
+        <p>See how SQL injection can manipulate search queries to expose unintended data.</p>
+        <div class="col">
+            <a class="btn btn-primary" href="{{url_for('secure_search')}}">Secure Product Search</a>
+        </div>
+        <div class="col">
+            <a class="btn btn-danger" href="{{url_for('insecure_search')}}">Insecure Product Search</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{{ bootstrap.load_js() }}
+</body>
+</html>

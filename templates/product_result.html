@@ -1,0 +1,36 @@
+{% extends 'index.html' %}
+{% block title %} Search Results {% endblock %}
+{% block heading %} Product Search Results {% endblock %}
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            {% if results %}
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in results %}
+                    <tr>
+                        <td>{{ product[0] }}</td>
+                        <td>{{ product[1] }}</td>
+                        <td>{{ product[2] }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="text-center">No products found!</p>
+            {% endif %}
+            <div class="text-center mt-3">
+                <a class="btn btn-primary" href="{{ url_for('homepage') }}">Homepage</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
