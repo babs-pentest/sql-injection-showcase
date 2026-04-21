@@ -10,7 +10,7 @@ coding practices can lead to account takeover and sensitive data disclosure.
 
 Clone it, run it, throw any SQL payload at it and satisfy your curiosity.
 
-![Demo](sql-showcase.gif)
+![Demo](sqli-showcase.gif)
 
 ## What it demonstrates
 
