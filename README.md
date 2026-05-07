@@ -36,7 +36,7 @@ Make sure you have Python and Poetry installed.
 
 1. Clone the repository
    ```
-   git clone <your-repo-url>
+   git clone https://github.com/babs-pentest/sql-injection-showcase.git
    cd <repo-folder>
    ```
 
